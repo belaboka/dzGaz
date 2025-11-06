@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div>
+    <h1>Дан массив. Напечатать:все неотрицательные элементы.</h1>
+    
+    <input type="text" placeholder="Введите числа через запятую">
+    <button>отправить</button>
+
+    <p>Ответ: <span></span></p>
+</div>
+
+<div>
+    <h1>Дан массив с числами. Найдите сумму положительных элементов этого массива.</h1>
+    
+    <input type="text" placeholder="Введите числа через запятую">
+    <button>отправить</button>
+
+    <p>Ответ: <span></span></p>
+</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
+document.querySelectorAll('button')[0].addEventListener('click', () => {
+let a = document.querySelectorAll('input')[0].value;
+let span = document.querySelectorAll('span')[0];
+
+const numbers = a
+.split(',')
+.map(num => parseFloat(num.trim()));
+
+const Negative = numbers.filter(num => !isNaN(num) && num <= 0);
+
+ if (Negative.length === 0) {
+        span.innerHTML = "Нет неотрицательных элементов.";
+    } else {
+        span.innerHTML = Negative.join(', ');
+    }
+
+
+});
+
+
+
+
+document.querySelectorAll('button')[1].addEventListener('click', () => {
+let b = document.querySelectorAll('input')[1].value;
+let span = document.querySelectorAll('span')[1];
+
+const numbers = b
+.split(',')
+.map(num => parseFloat(num.trim()));
+
+const positiveNumbers = numbers.filter(num => !isNaN(num) && num > 0);
+    sum = positiveNumbers.reduce((acc, num) => acc + num, 0);
+
+if (positiveNumbers.length === 0) {
+        span.innerHTML = "Нет положительных элементов.";
+    } else {
+        span.innerHTML = sum
+    }
+
+
+});
+
+
+
+
+input {
+    box-sizing: border-box;
+    width: 300px;
+}
